@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quote Stream Lab</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/signalr.min.js"></script>
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <strong><svg aria-hidden="true" width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="4">
+        <path d="M1 16h6l4-10 8 20 4-10h8"/></svg> Quote Stream Lab</strong>
+      <span class="tag">ASP.NET Core / SignalR</span>
+    </header>
+    <section class="intro">
+      <div>
+        <h1>Five requests.<br>One live comparison.</h1>
+        <p>See the first price before the slowest provider answers. Try a shorter deadline to see which offer you miss.</p>
+      </div>
+      <form>
+        <label for="deadline">Provider deadline</label>
+        <select id="deadline">
+          <option value="normal">6.5 seconds · wait for Iris</option>
+          <option value="short">3 seconds · time out Iris</option>
+        </select>
+        <button id="run" disabled>Start comparison</button>
+      </form>
+    </section>
+    <section class="board" aria-label="Comparison results">
+      <div class="summary">
+        <div><span>Lowest price so far</span><strong id="price">—</strong></div>
+        <div><span>First price</span><strong id="first">—</strong></div>
+        <div><span>Responses</span><strong id="count">0 / 5</strong></div>
+      </div>
+      <progress aria-label="Providers finished" max="5" value="0"></progress>
+      <table>
+        <caption class="sr-only">Quotes sorted by price, then providers without quotes. The first column shows arrival order.</caption>
+        <thead><tr><th scope="col">Order</th><th scope="col">Provider</th><th scope="col">Status</th><th scope="col">Time</th><th scope="col">Price (SAR)</th></tr></thead>
+        <tbody id="results"></tbody>
+      </table>
+      <footer>
+        <span id="status" role="status">Connecting to the local hub…</span>
+        <button id="cancel" type="button" hidden>Stop</button>
+      </footer>
+    </section>
+    <aside>All providers and prices are fictional. Juniper always fails. Times measure server processing from the start of each run.</aside>
+  </main>
+</body>
+</html>
