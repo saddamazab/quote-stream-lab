@@ -1,0 +1,14 @@
+{
+  "name": "quote-stream-lab",
+  "version": "1.0.0",
+  "description": "Five simulated requests, one ASP.NET Core SignalR stream.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "start": "dotnet run --no-launch-profile --urls http://127.0.0.1:5148"
+  },
+  "dependencies": {
+    "@microsoft/signalr": "10.0.0"
+  }
+}
